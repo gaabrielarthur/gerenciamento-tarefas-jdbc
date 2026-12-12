@@ -2,7 +2,7 @@
 
 ## Identificação
 
-- **Integrantes:** Carolayne [Sobrenome], Gabriel Mendes [Sobrenome], Gabriel Arthur Alves De Oliveira
+- **Integrantes:** Carolayne, Gabriel Mendes, Gabriel Arthur
 - **Tema:** Sistema de gerenciamento de tarefas com persistência via JDBC e processamento concorrente com Threads em Java
 
 ## Contexto do Sistema
