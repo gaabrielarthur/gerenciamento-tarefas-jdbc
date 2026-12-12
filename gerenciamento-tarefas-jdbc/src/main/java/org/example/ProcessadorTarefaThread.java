@@ -4,6 +4,7 @@ public class ProcessadorTarefaThread implements Runnable { // Declara a classe q
     private final Tarefa tarefa; // Guarda a tarefa a ser processada; final impede reatribuir a referência após o construtor
     private final TarefaDao tarefaDao; // Guarda o DAO usado para atualizar o estado da tarefa no banco via JDBC
 
+
     public ProcessadorTarefaThread(Tarefa tarefa, TarefaDao tarefaDAO) { // Construtor que recebe a tarefa e o DAO (nota: parâmetro está com "DAO" maiúsculo)
         this.tarefa = tarefa; // Atribui o parâmetro recebido ao atributo privado "tarefa" da instância
         this.tarefaDao = tarefaDAO; // Atribui o parâmetro recebido ao atributo privado "tarefaDao" da instância
@@ -16,6 +17,7 @@ public class ProcessadorTarefaThread implements Runnable { // Declara a classe q
 
         tarefa.setStatus("PROCESSANDO"); // Atualiza o status do objeto Tarefa na memória RAM para "PROCESSANDO"
         tarefaDao.atualizar(tarefa); // Envia a alteração para o PostgreSQL via JDBC para que o banco reflita "PROCESSANDO"
+
 
         try { // Inicia bloco try para capturar interrupções enquanto a thread espera
             Thread.sleep(2000); // Pausa apenas esta thread por 2000 ms (2 segundos), simulando um trabalho demorado
