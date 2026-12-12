@@ -12,6 +12,7 @@ public final class Conexao {
     private static final String USUARIO = obterConfiguracao("DB_USER", "postgres");
     private static final String SENHA = obterConfiguracao("DB_PASSWORD", "senha_do_seu_banco");
 
+
     // Construtor privado impede que alguém faça "new Conexao()", pois a classe só fornece
     // um ponto central de acesso à conexão com o banco.
     private Conexao() {
