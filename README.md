@@ -32,39 +32,25 @@ O sistema realiza operações de cadastro, listagem, busca, atualização e remo
 - **`6` — Excluir tarefa (por ID):** Lista as tarefas, pede o `id`, solicita confirmação `S/N` e remove o registro do banco.
 - **`0` — Sair:** Encerra o loop do menu e fecha o `Scanner`.
 
-- ## Demonstração em Execução
+## Demonstração em Ordem de Execução
 
-### 1. Cadastro interativo pelo menu CLI
-Cadastro de tarefas diretamente pelo terminal, gerando o `id` no banco com status inicial `PENDENTE`:
+### 01. Cadastro de tarefa pelo menu CLI
+![01 - Cadastro de tarefa no menu CLI](docs/01-menu-cadastro.png)
 
-![Cadastro de tarefa no menu CLI](docs/prints/01-menu-cadastro.png)
+### 02. Registros iniciais no PostgreSQL (`PENDENTE`)
+![02 - Consulta no PostgreSQL com status PENDENTE](docs/02-bd-pendente.png)
 
-### 2. Persistência inicial no PostgreSQL
-Consulta `SELECT * FROM tarefas` confirmando os registros salvos no banco:
+### 03. Listagem de tarefas no terminal
+![03 - Listagem de tarefas no console](docs/03-menu-listar.png)
 
-![Registros pendentes no PostgreSQL](docs/prints/02-bd-pendente.png)
+### 04. Edição de título e descrição pelo ID
+![04 - Edição da tarefa #2 no menu](docs/04-menu-editar.png)
 
-### 3. Listagem de tarefas
-Visualização de todas as tarefas persistidas na aplicação:
+### 05. Processamento paralelo com Threads
+![05 - Execução paralela com Threads](docs/05-threads-paralelo.png)
 
-![Listagem de tarefas no console](docs/prints/03-menu-listar.png)
+### 06. Atualização de status para `CONCLUIDA` no PostgreSQL
+![06 - Tarefas atualizadas para CONCLUIDA no banco](docs/06-bd-concluida.png)
 
-### 4. Edição de título e descrição
-Atualização de uma tarefa existente buscando pelo `id`:
-
-![Edição de tarefa no menu](docs/prints/04-menu-editar.png)
-
-### 5. Processamento paralelo com Threads
-Execução simultânea das tarefas `PENDENTE` em threads independentes (`ProcessadorTarefaThread`) aguardadas com `join()`:
-
-![Processamento paralelo com Threads](docs/prints/05-threads-paralelo.png)
-
-### 6. Atualização de status para `CONCLUIDA` no banco
-Conferência no PostgreSQL após o processamento das threads:
-
-![Tarefas concluídas no PostgreSQL](docs/prints/06-bd-concluida.png)
-
-### 7. Exclusão com confirmação e estado final
-Remoção de registro mediante confirmação (`S/N`) e validação do estado final da tabela:
-
-![Exclusão de tarefa e estado final no banco](docs/prints/07-exclusao-e-bd.png)
+### 07. Exclusão confirmada e estado final no banco
+![07 - Exclusão de tarefa e estado final no PostgreSQL](docs/07-exclusao-e-bd.png)
