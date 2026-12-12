@@ -42,22 +42,22 @@ O sistema realiza operações de cadastro, listagem, busca, atualização e remo
 ## Demonstração em Ordem de Execução
 
 ### 01. Cadastro de tarefa pelo menu CLI
-![01 - Cadastro de tarefa no menu CLI](docs/01-menu-cadastro.png)
+![01 - Cadastro de tarefa no menu CLI](gerenciamento-tarefas-jdbc/docs/01-menu-cadastro.png)
 
 ### 02. Registros iniciais no PostgreSQL (`PENDENTE`)
-![02 - Consulta no PostgreSQL com status PENDENTE](docs/02-bd-pendente.png)
+![02 - Consulta no PostgreSQL com status PENDENTE](gerenciamento-tarefas-jdbc/docs/02-bd-pendente.png)
 
 ### 03. Listagem de tarefas no terminal
-![03 - Listagem de tarefas no console](docs/03-menu-listar.png)
+![03 - Listagem de tarefas no console](gerenciamento-tarefas-jdbc/docs/03-menu-listar.png)
 
 ### 04. Edição de título e descrição pelo ID
-![04 - Edição da tarefa #2 no menu](docs/04-menu-editar.png)
+![04 - Edição da tarefa #2 no menu](gerenciamento-tarefas-jdbc/docs/04-menu-editar.png)
 
 ### 05. Processamento paralelo com Threads
-![05 - Execução paralela com Threads](docs/05-threads-paralelo.png)
+![05 - Execução paralela com Threads](gerenciamento-tarefas-jdbc/docs/05-threads-paralelo.png)
 
 ### 06. Atualização de status para `CONCLUIDA` no PostgreSQL
-![06 - Tarefas atualizadas para CONCLUIDA no banco](docs/06-bd-concluida.png)
+![06 - Tarefas atualizadas para CONCLUIDA no banco](gerenciamento-tarefas-jdbc/docs/06-bd-concluida.png)
 
 ### 07. Exclusão confirmada e estado final no banco
-![07 - Exclusão de tarefa e estado final no PostgreSQL](docs/07-exclusao-e-bd.png)
+![07 - Exclusão de tarefa e estado final no PostgreSQL](gerenciamento-tarefas-jdbc/docs/07-exclusao-e-bd.png)
