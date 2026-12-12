@@ -27,6 +27,7 @@ public class TarefaDao {
             comando.setString(3, tarefa.getStatus());
             comando.executeUpdate();
 
+
             // Recuperamos o ID gerado no banco para que o código possa consultar, atualizar ou
             // remover exatamente esse registro nas próximas etapas.
             try (ResultSet chaves = comando.getGeneratedKeys()) {
