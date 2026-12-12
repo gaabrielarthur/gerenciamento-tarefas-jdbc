@@ -64,6 +64,7 @@ public class Tarefa {
 
     // Sobrescrever toString() evita imprimir referências ilegíveis de memória e padroniza
     // como cada tarefa aparece nos logs do console durante os testes.
+
     @Override
     public String toString() {
         return String.format("[%d] %s | Status: %s | Descrição: %s", id, titulo, status, descricao);
