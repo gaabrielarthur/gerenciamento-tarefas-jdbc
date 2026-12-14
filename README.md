@@ -7,14 +7,14 @@
 
 ## Contexto do Sistema
 
-O sistema realiza operações de cadastro, listagem, busca, atualização e remoção (CRUD) de tarefas persistidas em banco de dados PostgreSQL, acompanhando mudanças de estado como `PENDENTE`, `PROCESSANDO`, `CONCLUIDA` e `ERRO`. As tarefas com status `PENDENTE` podem ser delegadas a `Threads` (`ProcessadorTarefaThread`) para simular o processamento em paralelo e atualizar o status de cada tarefa no banco de dados de forma independente[cite: 2, 3].
+O sistema realiza operações de cadastro, listagem, busca, atualização e remoção (CRUD) de tarefas persistidas em banco de dados PostgreSQL, acompanhando mudanças de estado como `PENDENTE`, `PROCESSANDO`, `CONCLUIDA` e `ERRO`. As tarefas com status `PENDENTE` podem ser delegadas a `Threads` (`ProcessadorTarefaThread`) para simular o processamento em paralelo e atualizar o status de cada tarefa no banco de dados de forma independente.
 
 ## Novas Implementações
 
 - **Menu CLI interativo (`Main`):** Substituição do fluxo automático fixo por um loop contínuo com `Scanner` e validação de entrada numérica até o usuário escolher sair (`0`).
 - **Confirmação / conclusão manual (`3`):** Permite marcar uma tarefa específica pelo `id` como `CONCLUIDA` sem precisar executar threads.
 - **Edição de título e descrição (`4`):** Permite atualizar título e descrição de uma tarefa existente buscando pelo `id`, mantendo os valores atuais caso o campo seja deixado em branco.
-- **Processamento paralelo sob demanda (`5`):** Dispara uma `Thread` (`ProcessadorTarefaThread`) para cada tarefa com status `PENDENTE` e aguarda todas encerrarem com `join()` antes de retornar ao menu[cite: 2, 3].
+- **Processamento paralelo sob demanda (`5`):** Dispara uma `Thread` (`ProcessadorTarefaThread`) para cada tarefa com status `PENDENTE` e aguarda todas encerrarem com `join()` antes de retornar ao menu.
 - **Persistência sem auto-exclusão:** A exclusão ocorre apenas quando o usuário escolhe a opção `6` e confirma (`S/N`), preservando os registros no banco entre execuções.
 
 ## Pré-requisitos e Configuração
@@ -35,7 +35,7 @@ O sistema realiza operações de cadastro, listagem, busca, atualização e remo
 - **`2` — Listar todas as tarefas:** Exibe todas as tarefas cadastradas no banco com `id`, `titulo`, `status` e `descricao`.
 - **`3` — Confirmar / Concluir tarefa (por ID):** Lista as tarefas, solicita o `id` desejado e altera o status para `CONCLUIDA` caso ainda não esteja concluída.
 - **`4` — Editar título e descrição de uma tarefa:** Lista as tarefas, solicita o `id` e permite digitar novo título e nova descrição (pressionando `Enter` em branco mantém o valor atual).
-- **`5` — Processar tarefas PENDENTES em paralelo (Threads):** Cria uma `Thread` para cada tarefa `PENDENTE` (`PROCESSANDO` -> aguarda 2s -> `CONCLUIDA`, ou `ERRO` se interrompida) e aguarda todas terminarem com `join()`[cite: 2, 3].
+- **`5` — Processar tarefas PENDENTES em paralelo (Threads):** Cria uma `Thread` para cada tarefa `PENDENTE` (`PROCESSANDO` -> aguarda 2s -> `CONCLUIDA`, ou `ERRO` se interrompida) e aguarda todas terminarem com `join()`.
 - **`6` — Excluir tarefa (por ID):** Lista as tarefas, pede o `id`, solicita confirmação `S/N` e remove o registro do banco.
 - **`0` — Sair:** Encerra o loop do menu e fecha o `Scanner`.
 
